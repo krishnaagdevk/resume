@@ -244,7 +244,7 @@ const Navigation = ({ activeSection }) => {
     >
       <div className="nav-container">
         <a href="#hero" className="nav-logo" data-testid="nav-logo">
-          <span className="gradient-text">AI</span>
+          <span className="gradient-text">KA</span>
         </a>
         
         <div className={`nav-links ${isOpen ? 'nav-open' : ''}`}>
