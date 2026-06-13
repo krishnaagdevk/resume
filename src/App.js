@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import { Toaster, toast } from 'sonner';
-import { 
-  Menu, X, Github, Linkedin, Mail, Phone, MapPin, 
-  ExternalLink, Trophy, Award, Code2, Smartphone, Database, 
+import {
+  Menu, X, Github, Linkedin, Mail, Phone, MapPin,
+  ExternalLink, Trophy, Award, Code2, Smartphone, Database,
   Cloud, Zap, ChevronRight, Send, ArrowUp, Sparkles, Star,
   Globe, Wallet, MapPinned, Heart, TrendingUp
 } from 'lucide-react';
@@ -18,8 +18,8 @@ const profileData = {
   phone: "+91-9412354539",
   linkedin: "https://www.linkedin.com/in/krishna-agarwal-580ab425b/",
   github: "https://github.com/Krishna-devk",
-  profileImage: "",
-  sihImage: "",
+  profileImage: "/profile.jpg",
+  sihImage: "/profile.jpg",
 };
 
 const skills = [
@@ -97,21 +97,21 @@ const achievements = [
 // Particle Background for Hero
 const ParticleField = () => {
   const canvasRef = useRef(null);
-  
+
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     let animationId;
     let particles = [];
-    
+
     const resize = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
     };
     resize();
     window.addEventListener('resize', resize);
-    
+
     // Create particles
     for (let i = 0; i < 80; i++) {
       particles.push({
@@ -124,26 +124,26 @@ const ParticleField = () => {
         pulse: Math.random() * Math.PI * 2,
       });
     }
-    
+
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      
+
       particles.forEach((p, i) => {
         p.x += p.speedX;
         p.y += p.speedY;
         p.pulse += 0.02;
-        
+
         if (p.x < 0) p.x = canvas.width;
         if (p.x > canvas.width) p.x = 0;
         if (p.y < 0) p.y = canvas.height;
         if (p.y > canvas.height) p.y = 0;
-        
+
         const glow = Math.sin(p.pulse) * 0.3 + 0.7;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size * glow, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(168, 85, 247, ${p.opacity * glow})`;
         ctx.fill();
-        
+
         // Draw connections
         particles.forEach((p2, j) => {
           if (i >= j) return;
@@ -160,17 +160,17 @@ const ParticleField = () => {
           }
         });
       });
-      
+
       animationId = requestAnimationFrame(animate);
     };
     animate();
-    
+
     return () => {
       cancelAnimationFrame(animationId);
       window.removeEventListener('resize', resize);
     };
   }, []);
-  
+
   return <canvas ref={canvasRef} className="particle-canvas" />;
 };
 
@@ -226,7 +226,7 @@ const Counter = ({ end, suffix = "", duration = 2 }) => {
 const Navigation = ({ activeSection }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  
+
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener('scroll', handleScroll);
@@ -236,7 +236,7 @@ const Navigation = ({ activeSection }) => {
   const navItems = ['About', 'Skills', 'Experience', 'Projects', 'Achievements', 'Contact'];
 
   return (
-    <motion.nav 
+    <motion.nav
       className={`nav ${scrolled ? 'nav-scrolled' : ''}`}
       initial={{ y: -100 }}
       animate={{ y: 0 }}
@@ -246,11 +246,11 @@ const Navigation = ({ activeSection }) => {
         <a href="#hero" className="nav-logo" data-testid="nav-logo">
           <span className="gradient-text">KA</span>
         </a>
-        
+
         <div className={`nav-links ${isOpen ? 'nav-open' : ''}`}>
           {navItems.map((item) => (
-            <a 
-              key={item} 
+            <a
+              key={item}
               href={`#${item.toLowerCase()}`}
               className={`nav-link ${activeSection === item.toLowerCase() ? 'active' : ''}`}
               onClick={() => setIsOpen(false)}
@@ -260,7 +260,7 @@ const Navigation = ({ activeSection }) => {
             </a>
           ))}
         </div>
-        
+
         <button className="nav-toggle" onClick={() => setIsOpen(!isOpen)} data-testid="nav-toggle">
           {isOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -275,11 +275,11 @@ const Hero = () => {
   const titles = ["Flutter Developer", "Mobile Engineer", "Hackathon Winner"];
   const [titleIndex, setTitleIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
-  
+
   useEffect(() => {
     const currentTitle = titles[titleIndex];
     let timeout;
-    
+
     if (!isDeleting && typedText === currentTitle) {
       timeout = setTimeout(() => setIsDeleting(true), 2000);
     } else if (isDeleting && typedText === '') {
@@ -294,7 +294,7 @@ const Hero = () => {
         );
       }, isDeleting ? 50 : 100);
     }
-    
+
     return () => clearTimeout(timeout);
   }, [typedText, isDeleting, titleIndex]);
 
@@ -302,25 +302,25 @@ const Hero = () => {
     <section id="hero" className="hero" data-testid="hero-section">
       {/* Particle Background */}
       <ParticleField />
-      
+
       {/* Grid overlay */}
       <div className="hero-grid-overlay" />
-      
+
       {/* Animated gradient orbs */}
       <div className="hero-bg-effects">
         <div className="glow-orb glow-orb-1" />
         <div className="glow-orb glow-orb-2" />
         <div className="glow-orb glow-orb-3" />
       </div>
-      
+
       <div className="hero-content">
-        <motion.div 
+        <motion.div
           className="hero-text"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <motion.div 
+          <motion.div
             className="hero-badge"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -330,7 +330,7 @@ const Hero = () => {
             <span>KIET Hackathon Winner</span>
             <Sparkles size={14} className="gold-icon" />
           </motion.div>
-          
+
           <h1 className="hero-title">
             <motion.span
               initial={{ opacity: 0, x: -20 }}
@@ -339,7 +339,7 @@ const Hero = () => {
             >
               Hi, I'm{' '}
             </motion.span>
-            <motion.span 
+            <motion.span
               className="gradient-text hero-name"
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
@@ -348,13 +348,13 @@ const Hero = () => {
               {profileData.name.split(' ')[0]}
             </motion.span>
           </h1>
-          
+
           <h2 className="hero-subtitle">
             <span className="hero-typed">{typedText}</span>
             <span className="cursor">|</span>
           </h2>
-          
-          <motion.p 
+
+          <motion.p
             className="hero-description"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -362,8 +362,8 @@ const Hero = () => {
           >
             {profileData.tagline}. Crafting immersive mobile experiences with Flutter, Firebase & modern technologies.
           </motion.p>
-          
-          <motion.div 
+
+          <motion.div
             className="hero-cta"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -376,8 +376,8 @@ const Hero = () => {
               View Work
             </a>
           </motion.div>
-          
-          <motion.div 
+
+          <motion.div
             className="hero-socials"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -394,7 +394,7 @@ const Hero = () => {
             </a>
           </motion.div>
         </motion.div>
-        
+
         <motion.div
           className="hero-terminal-wrapper"
           initial={{ opacity: 0, x: 40 }}
@@ -438,9 +438,9 @@ const Hero = () => {
           </motion.div>
         </motion.div>
       </div>
-      
+
       {/* Stats strip */}
-      <motion.div 
+      <motion.div
         className="hero-stats-strip"
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
@@ -466,8 +466,8 @@ const Hero = () => {
           <span className="hero-stat-label">CGPA</span>
         </div>
       </motion.div>
-      
-      <motion.div 
+
+      <motion.div
         className="scroll-indicator"
         animate={{ y: [0, 10, 0] }}
         transition={{ duration: 1.5, repeat: Infinity }}
@@ -496,7 +496,7 @@ const MobileReveal = () => {
   return (
     <section ref={containerRef} className="mobile-reveal-section" data-testid="mobile-reveal-section">
       <div className="mobile-reveal-container">
-        <motion.div 
+        <motion.div
           className="reveal-text-container"
           style={{ opacity: textOpacity, y: textY }}
         >
@@ -506,7 +506,7 @@ const MobileReveal = () => {
           <p className="reveal-subtext">One App at a Time</p>
         </motion.div>
 
-        <motion.div 
+        <motion.div
           className="mobile-phone-wrapper"
           style={{ scale, opacity, y }}
         >
@@ -548,8 +548,8 @@ const MobileReveal = () => {
             </div>
             <div className="phone-button"></div>
           </div>
-          
-          <motion.div 
+
+          <motion.div
             className="floating-badge badge-1"
             animate={{ y: [-10, 10, -10], rotate: [-5, 5, -5] }}
             transition={{ duration: 4, repeat: Infinity }}
@@ -557,8 +557,8 @@ const MobileReveal = () => {
             <Trophy size={20} className="gold-icon" />
             <span>Hackathon Winner</span>
           </motion.div>
-          
-          <motion.div 
+
+          <motion.div
             className="floating-badge badge-2"
             animate={{ y: [10, -10, 10], rotate: [5, -5, 5] }}
             transition={{ duration: 3.5, repeat: Infinity }}
@@ -579,7 +579,7 @@ const MobileReveal = () => {
 const About = () => (
   <section id="about" className="section" data-testid="about-section">
     <div className="container">
-      <motion.div 
+      <motion.div
         className="section-header"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -588,9 +588,9 @@ const About = () => (
         <span className="section-label">About Me</span>
         <h2 className="section-title">Passionate about <span className="gradient-text">Mobile Innovation</span></h2>
       </motion.div>
-      
+
       <div className="about-grid">
-        <motion.div 
+        <motion.div
           className="about-content"
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -621,8 +621,8 @@ const About = () => (
             </div>
           </div>
         </motion.div>
-        
-        <motion.div 
+
+        <motion.div
           className="about-image"
           initial={{ opacity: 0, x: 30 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -645,7 +645,7 @@ const About = () => (
 const Skills = () => (
   <section id="skills" className="section section-dark" data-testid="skills-section">
     <div className="container">
-      <motion.div 
+      <motion.div
         className="section-header"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -654,7 +654,7 @@ const Skills = () => (
         <span className="section-label">Skills</span>
         <h2 className="section-title">Technologies I <span className="gradient-text">Work With</span></h2>
       </motion.div>
-      
+
       <div className="skills-grid">
         {skills.map((skill, index) => (
           <motion.div
@@ -671,7 +671,7 @@ const Skills = () => (
             <h3 className="skill-name">{skill.name}</h3>
             <span className="skill-category">{skill.category}</span>
             <div className="skill-bar">
-              <motion.div 
+              <motion.div
                 className="skill-progress"
                 initial={{ width: 0 }}
                 whileInView={{ width: `${skill.level}%` }}
@@ -691,7 +691,7 @@ const Skills = () => (
 const Experience = () => (
   <section id="experience" className="section" data-testid="experience-section">
     <div className="container">
-      <motion.div 
+      <motion.div
         className="section-header"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -700,7 +700,7 @@ const Experience = () => (
         <span className="section-label">Experience</span>
         <h2 className="section-title">My <span className="gradient-text">Journey</span></h2>
       </motion.div>
-      
+
       <div className="timeline">
         {experiences.map((exp, index) => (
           <motion.div
@@ -739,7 +739,7 @@ const Experience = () => (
 const Projects = () => (
   <section id="projects" className="section section-dark" data-testid="projects-section">
     <div className="container">
-      <motion.div 
+      <motion.div
         className="section-header"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -748,7 +748,7 @@ const Projects = () => (
         <span className="section-label">Projects</span>
         <h2 className="section-title">Featured <span className="gradient-text">Work</span></h2>
       </motion.div>
-      
+
       <div className="projects-bento">
         {projects.map((project, index) => (
           <motion.div
@@ -789,7 +789,7 @@ const Projects = () => (
 const Achievements = () => (
   <section id="achievements" className="section" data-testid="achievements-section">
     <div className="container">
-      <motion.div 
+      <motion.div
         className="section-header"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -798,7 +798,7 @@ const Achievements = () => (
         <span className="section-label">Achievements</span>
         <h2 className="section-title">Milestones & <span className="gradient-text">Recognitions</span></h2>
       </motion.div>
-      
+
       <div className="achievements-grid">
         {achievements.map((achievement, index) => (
           <motion.div
@@ -811,9 +811,9 @@ const Achievements = () => (
             whileHover={{ scale: 1.03 }}
             data-testid={`achievement-${index}`}
           >
-            <achievement.icon 
-              size={40} 
-              className={achievement.highlight ? 'gold-icon' : 'icon'} 
+            <achievement.icon
+              size={40}
+              className={achievement.highlight ? 'gold-icon' : 'icon'}
             />
             <h3 className="achievement-title">{achievement.title}</h3>
             <p className="achievement-subtitle">{achievement.subtitle}</p>
@@ -830,17 +830,17 @@ const Achievements = () => (
 // Contact Section
 const Contact = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [errors, setErrors]     = useState({});
-  const [loading, setLoading]   = useState(false);
+  const [errors, setErrors] = useState({});
+  const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   const validate = () => {
     const e = {};
-    if (!formData.name.trim())                          e.name    = 'Name is required';
-    if (!formData.email.trim())                         e.email   = 'Email is required';
-    else if (!/\S+@\S+\.\S+/.test(formData.email))     e.email   = 'Enter a valid email';
-    if (!formData.message.trim())                       e.message = 'Message is required';
-    else if (formData.message.trim().length < 10)       e.message = 'Message must be at least 10 characters';
+    if (!formData.name.trim()) e.name = 'Name is required';
+    if (!formData.email.trim()) e.email = 'Email is required';
+    else if (!/\S+@\S+\.\S+/.test(formData.email)) e.email = 'Enter a valid email';
+    if (!formData.message.trim()) e.message = 'Message is required';
+    else if (formData.message.trim().length < 10) e.message = 'Message must be at least 10 characters';
     setErrors(e);
     return Object.keys(e).length === 0;
   };
@@ -1048,7 +1048,7 @@ const Footer = () => (
 // Back to Top Button
 const BackToTop = () => {
   const [visible, setVisible] = useState(false);
-  
+
   useEffect(() => {
     const handleScroll = () => setVisible(window.scrollY > 500);
     window.addEventListener('scroll', handleScroll);
@@ -1077,7 +1077,7 @@ const BackToTop = () => {
 // Main App
 function App() {
   const [activeSection, setActiveSection] = useState('hero');
-  
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -1089,11 +1089,11 @@ function App() {
       },
       { threshold: 0.3 }
     );
-    
+
     document.querySelectorAll('section').forEach((section) => {
       observer.observe(section);
     });
-    
+
     return () => observer.disconnect();
   }, []);
 
